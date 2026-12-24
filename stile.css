@@ -169,3 +169,10 @@ dialog iframe{width:100%;height:100%;border:0}
   dialog{padding:12px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* Telefono: con quattro voci il menu prende tutta la riga, il nome passa sotto il titolo */
+@media(max-width:620px){
+  .alto .casa{display:none}
+  .alto nav{flex:1;justify-content:space-between;gap:8px}
+  .sotto::before{content:"Martino Pirella. "}
+}
