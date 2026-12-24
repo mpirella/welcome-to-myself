@@ -1,0 +1,41 @@
+WELCOME TO MYSELF, il sito
+
+VEDERLO SUBITO
+Doppio clic su index.html.
+
+METTERLO SU GITHUB
+1. Su github.com: New repository, nome "welcome-to-myself", Public, Create.
+2. Clic su "uploading an existing file".
+3. Trascina TUTTO IL CONTENUTO di questa cartella (index.html deve
+   stare in primo piano, non dentro un'altra cartella). Poi "Commit changes".
+4. Settings, Pages. In "Branch" scegli "main" e "/ (root)", poi Save.
+5. Dopo qualche minuto il sito è su
+   https://TUONOME.github.io/welcome-to-myself/
+
+USARE UN TUO INDIRIZZO (per esempio welcometomyself.martinopirella.com)
+1. Dove gestisci il dominio, aggiungi un record CNAME:
+   nome "welcometomyself", valore "TUONOME.github.io"
+2. Su GitHub: Settings, Pages, "Custom domain", scrivi l'indirizzo, Save.
+   Quando compare, spunta "Enforce HTTPS".
+Se scegli un altro indirizzo, cambialo anche in index.html, nella riga
+"og:image": serve per l'anteprima quando qualcuno condivide il link.
+
+AGGIUNGERE GLI MP3
+Mettili nella cartella "audio" con questi nomi. Il pulsante passa da solo
+da "In arrivo" ad "Ascolta".
+01-welcome-to-myself.mp3   (c'è già, preso dal tuo film)
+02-dopo-bologna.mp3
+03-dieci-per-cento.mp3
+04-ultima-ora.mp3
+05-media-geometrica.mp3
+06-il-minimo-sforzo.mp3
+07-la-faccia-giusta.mp3
+08-soltanto-due-mani.mp3
+09-capotavola.mp3
+10-un-posto-vuoto.mp3
+11-una-spunta-sola.mp3
+12-la-stessa-terra.mp3
+13-sera-che-sembra-mattina.mp3   (c'è già, preso dal tuo film)
+
+CAMBIARE PRESENTAZIONI, FILM, LINK A SUNO
+Tutto in brani.js: le istruzioni sono in cima al file.
