@@ -232,12 +232,15 @@
   }
   function apriFilm(b) {
     audio.pause();
+    /* Dalla copia sul computer, senza indirizzo web, YouTube rifiuta il video: si apre sul suo sito */
+    if (location.protocol === "file:") { window.open(b.film, "_blank"); return; }
     $("schermo").replaceChildren(el("iframe", {
       src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(codice(b.film)) + "?autoplay=1&rel=0",
       title: "Film: " + b.titolo, allow: "autoplay; fullscreen; encrypted-media; picture-in-picture",
       allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin"
     }));
     $("film").showModal();
+    $("film").focus();
   }
   $("chiudi-film").addEventListener("click", function () { $("film").close(); });
   $("film").addEventListener("close", function () { $("schermo").replaceChildren(); });

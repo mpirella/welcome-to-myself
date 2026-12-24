@@ -14,7 +14,7 @@ var BRANI = [
   foto: "01-welcome-to-myself", larghezza: 1962, altezza: 2400,
   descrizione: "Martino Pirella a torso nudo. Sul petto è proiettato il volto di lui bambino, con gli occhi grandi.",
   presentazione: `
-Da anni mi fotografo a occhi chiusi, da solo davanti all'obiettivo. Qui faccio la stessa cosa con la voce: entro nella luce e guardo che cosa resta.
+A un certo punto ho cominciato a fotografare me stesso. I fotografi chiamano soggetto chi sta davanti all’obiettivo. Ma il soggetto è chi agisce: chi viene fotografato è un oggetto. È uno strano scambio di parole, e permette a chi fotografa di raccontare se stesso restando al calduccio, dietro la macchina. Io sono passato davanti. E a quel punto mi sono esposto.
 `,
   suno: "",
   testo: `
@@ -84,7 +84,7 @@ Welcome to myself.
   foto: "02-dopo-bologna", larghezza: 2400, altezza: 1800,
   descrizione: "Il volto di Martino Pirella ragazzo, proiettato in grande. Accanto c'è lui adulto, di lato, con gli occhi chiusi.",
   presentazione: `
-La strada da Roma a Milano come misura della vita. Le curve sono alle spalle, davanti c'è la pianura. Ho desiderato per anni un rettilineo, e adesso rallento.
+È una metafora che mi è venuta tra i cinquantacinque e i sessant’anni. Se la vita è un viaggio da Roma a Milano, io sono dopo Bologna: le curve sono alle spalle, la strada è dritta e Milano comincia a essere vicina. Il viaggio sta per finire. Un po’ mi inquieta. E un po’ mi ha fatto venire voglia di scriverci una canzone.
 `,
   suno: "",
   testo: `
@@ -171,7 +171,7 @@ non ho nessuna fretta di arrivare.
   foto: "03-dieci-per-cento", larghezza: 702, altezza: 702, massimo: 700,
   descrizione: "Un volto sfocato e granuloso che emerge appena dal buio.",
   presentazione: `
-Una volta la notte era tutta mia. Oggi mi scarico prima del tramonto, come un telefono, e il mondo va avanti senza di me.
+Da giovane ero brillante di notte: studiavo, facevo le cinque del mattino. Adesso alle quattro o alle cinque del pomeriggio non ce n’è più. Sono come quei vecchi telefoni con la batteria esausta, che a una certa ora scendono al venti, al dieci, al nove per cento, e si spengono prima che la giornata sia finita.
 `,
   suno: "",
   testo: `
@@ -249,7 +249,7 @@ Io no.
   foto: "04-ultima-ora", larghezza: 2400, altezza: 1800,
   descrizione: "Metà del volto di Martino Pirella, dalla bocca al collo, quasi bruciato dalla luce. Il resto è bianco.",
   presentazione: `
-C'è un'ora della giornata che non vendo a nessuno. Serve a guardare una crepa sul muro, ed è la cosa più preziosa che ho.
+Quando lasci lo stipendio e cominci a lavorare per conto tuo, impari quanto vale il tempo. Le prime ore le vendi tranquillamente, quelle dopo un po’ meno. Poi arrivi alle ultime, della giornata o della settimana. Si potrebbero vendere anche quelle, ma a un altro prezzo. Io preferisco tenerle per me: per cazzeggiare, per fare le mie cose.
 `,
   suno: "",
   testo: `
@@ -309,7 +309,7 @@ non saprò nemmeno che ore sono.
   foto: "05-media-geometrica", larghezza: 2400, altezza: 2400,
   descrizione: "Il busto nudo di Martino Pirella su fondo bianco. Al posto del volto, su fondo nero, l'immagine di una risonanza magnetica della testa.",
   presentazione: `
-Ho visto arrivare le calcolatrici, poi le macchine che parlano. Il futuro cresce al quadrato, io vado al mio passo e sono ancora curioso.
+Quando ero piccolo, a Gorizia, vicino a casa c’era un maniscalco. Poi ho visto la prima calcolatrice tascabile. Adesso lavoro con l’intelligenza artificiale. Se ci penso mi fa impressione: sta tutto dentro una vita sola. La nostra è una generazione particolare.
 `,
   suno: "",
   testo: `
@@ -383,7 +383,7 @@ Io sì.
   foto: "06-il-minimo-sforzo", larghezza: 2400, altezza: 1800,
   descrizione: "Martino Pirella di profilo davanti alla proiezione di sua madre, con una collana di perle, che guarda verso di noi.",
   presentazione: `
-Mia madre mi rimproverava di cercare il massimo risultato con il minimo sforzo. Poi è arrivata l'intelligenza artificiale, e ho pensato a lei.
+Mia madre mi accusava di cercare sempre il massimo risultato con il minimo sforzo. Io la trovo ancora una filosofia assolutamente condivisibile, e l’intelligenza artificiale adesso mi permette di praticarla con beatitudine. Il finale della canzone, ovviamente, è un po’ ironico.
 `,
   suno: "",
   testo: `
@@ -457,7 +457,7 @@ avevo ragione io.
   foto: "07-la-faccia-giusta", larghezza: 2400, altezza: 2394,
   descrizione: "Martino Pirella adulto, di profilo e a bocca aperta, davanti alla proiezione di sé bambino con grandi occhiali tondi e il dito sulle labbra.",
   presentazione: `
-Nella foto ho gli occhiali troppo grandi e l'aria di chi sa tutto. Sono passati gli anni e la tecnica è la stessa: adesso c'è la barba.
+Con gli anni impari che le cose, alla fine, si fanno. Da sole no, bisogna impegnarsi. Ma le sfide si affrontano, e di solito vanno a finire bene. È l’esperienza, con dentro un po’ di disincanto. Così mi metto addosso la faccia giusta: quella di chi sa come vanno le cose, e che un po’ recita anche la parte.
 `,
   suno: "",
   testo: `
@@ -532,7 +532,7 @@ fa una discreta parte del lavoro.
   foto: "08-soltanto-due-mani", larghezza: 1603, altezza: 2400,
   descrizione: "Martino Pirella nudo e rannicchiato sopra una sedia, il volto nascosto. Una mano aperta si tende verso di noi.",
   presentazione: `
-Ho sempre tenuto insieme le cose, anche quelle degli altri. Poi arriva il giorno in cui ti accorgi che le mani sono due.
+Questa è una canzone in conflitto. In questo momento della vita ho bisogno di tutte le mie energie, e le sto dedicando a me. Così qualcosa resta indietro: una telefonata che non faccio, una porta a cui non busso, delle parole in un cassetto che meriterebbero ancora la luce. Lo so, e non ne vengo a capo. Le mani sono soltanto due.
 `,
   suno: "",
   testo: `
@@ -604,7 +604,7 @@ E non so sempre che cosa tenere.
   foto: "09-capotavola", larghezza: 952, altezza: 1025, massimo: 900,
   descrizione: "Martino Pirella visto dal basso, con gli occhiali e la barba in primo piano, il mento alto.",
   presentazione: `
-Al ristorante mi siedo a capotavola, per anzianità. Ritratto di un brontolone che si concede certi onori e ogni tanto si dimentica degli altri.
+Una canzone scherzosa. A una certa età puoi fare un po’ quello che ti va, e il simbolo di questa libertà è il posto a capotavola. Da ragazzini si è abituati a vederci seduti gli anziani. Poi una sera ti guardi intorno, sei il più vecchio di tutti, e a capotavola ci sei arrivato tu.
 `,
   suno: "",
   testo: `
@@ -674,7 +674,7 @@ gli interessi dell'età.
   foto: "10-un-posto-vuoto", larghezza: 2400, altezza: 1800,
   descrizione: "Martino Pirella a torso nudo su fondo bianco, girato di lato. Le mani sono mosse, come in una discussione con qualcuno che non c'è.",
   presentazione: `
-Avere ragione da soli è facile. A tavola lascio sempre una sedia libera, per qualcuno che mi contraddica.
+È una riflessione sull’intelligenza artificiale, anche se la canzone non la nomina mai. Una strana macchina che ci dà sempre ragione, che non ci fa dubitare di nulla e ci convince che tutto quello che scriviamo è bellissimo. Io credo che il dubbio vada coltivato. Che serva qualcuno che ci contraddica, e che metta in discussione anche le nostre certezze.
 `,
   suno: "",
   testo: `
@@ -752,7 +752,7 @@ Non si sa mai.
   foto: "11-una-spunta-sola", larghezza: 1648, altezza: 2400,
   descrizione: "Il volto di Martino Pirella a occhi chiusi, la barba lunga, la luce forte.",
   presentazione: `
-Nasce da un mio racconto, scritto pensando a Saramago. La morte ormai manda messaggi, ma quelli per Andrea, che suona il violoncello, non arrivano.
+Un esercizio letterario. In «Le intermittenze della morte» José Saramago immagina che la morte avverta le persone con una lettera viola. Io mi sono chiesto come farebbe oggi, e ho scritto un racconto in cui usa WhatsApp, con le sue spunte. Dal racconto è nata questa canzone, che trovavo divertente.
 `,
   suno: "",
   testo: `
@@ -848,7 +848,7 @@ E la morte ascolta.
   foto: "12-la-stessa-terra", larghezza: 1536, altezza: 2048,
   descrizione: "Due ombre lunghe, Martino Pirella e sua moglie, si uniscono su una pietra crepata.",
   presentazione: `
-Due alberi che avevano già conosciuto gli inverni, e che hanno scelto la stessa terra. Una canzone d'amore che parla di radici.
+Questa è la mia storia sentimentale, e parla del mio matrimonio. Di due persone che si sono trovate quando non erano più foglie nuove. E di una cosa di cui oggi sono consapevole: che è per sempre.
 `,
   suno: "",
   testo: `
@@ -923,7 +923,7 @@ le nostre ombre diventano una.
   foto: "13-sera-che-sembra-mattina", larghezza: 2400, altezza: 1783,
   descrizione: "Martino Pirella ride a occhi chiusi accanto alla proiezione di sé bambino, che ride anche lui.",
   presentazione: `
-Per una vita sono arrivato un po' prima o un po' dopo. Adesso l'ora è quella giusta, anche se fuori è sera.
+Forse è la prima che ho scritto, tra tutte queste. Ho 64 anni. Molti miei coetanei stanno per andare in pensione, e anch’io dovrei essere alla fine del mio ciclo di lavoro. Invece ho appena cominciato una nuova sfida. Dovrebbe essere sera, e sembra mattina: è tutto di nuovo da costruire.
 `,
   film: "https://www.youtube.com/watch?v=H7uTTjWWL5E",
   suno: "",
