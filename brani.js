@@ -16,7 +16,6 @@ var BRANI = [
   presentazione: `
 Da anni mi fotografo a occhi chiusi, da solo davanti all'obiettivo. Qui faccio la stessa cosa con la voce: entro nella luce e guardo che cosa resta.
 `,
-  film: "",
   suno: "",
   testo: `
 Welcome to myself.
@@ -926,7 +925,7 @@ le nostre ombre diventano una.
   presentazione: `
 Per una vita sono arrivato un po' prima o un po' dopo. Adesso l'ora è quella giusta, anche se fuori è sera.
 `,
-  film: "",
+  film: "https://www.youtube.com/watch?v=H7uTTjWWL5E",
   suno: "",
   testo: `
 Per una vita ho abitato l'ora sbagliata,
