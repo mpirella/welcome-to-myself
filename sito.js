@@ -18,8 +18,8 @@
   BRANI.forEach(function (b, i) {
     var nome = b.foto + ".jpg", id = "brano-" + b.numero;
 
-    var li = el("li"), a = el("a", { href: "#" + id });
-    a.append(el("img", { src: "foto/provino/" + nome, alt: "", height: 178, width: Math.round(178 * b.larghezza / b.altezza) }),
+    var li = el("li", { style: "--r:" + (b.larghezza / b.altezza).toFixed(4) }), a = el("a", { href: "#" + id });
+    a.append(el("img", { src: "foto/provino/" + nome, alt: "", height: 360, width: Math.round(360 * b.larghezza / b.altezza) }),
       el("span", {}, b.numero + " " + b.titolo));
     li.append(a);
     $("provino").append(li);
@@ -67,7 +67,7 @@
     blocco.append(el("span", { "class": "numero" }, b.numero), el("h2", { id: id + "-titolo" }, b.titolo),
       el("p", { "class": "presentazione" }, b.presentazione.trim()), comandi);
     s.append(foto, blocco, versi);
-    $("brani").append(s);
+    $("lista").append(s);
 
     /* Il pulsante si accende da solo se il file mp3 esiste */
     var prova = new Audio();
@@ -79,7 +79,36 @@
     }, { once: true });
     prova.src = "audio/" + b.foto + ".mp3";
   });
-  if (location.hash) { var meta = $(location.hash.slice(1)); if (meta) meta.scrollIntoView(); }
+
+  /* Provino: divide le foto in righe equilibrate, tutte larghe quanto la pagina */
+  function provino() {
+    var ol = $("provino"), W = ol.clientWidth, g = parseFloat(getComputedStyle(ol).columnGap) || 0;
+    if (!W) return;
+    var r = BRANI.map(function (b) { return b.larghezza / b.altezza; }), n = r.length;
+    var tot = r.reduce(function (a, b) { return a + b; }, 0);
+    var righe = Math.max(2, Math.round(tot * (W < 700 ? 104 : W < 1500 ? 170 : 230) / W));
+    var media = tot / righe, memo = {};
+    function dividi(da, k) { /* [costo, fine della riga] */
+      var c = da + "," + k;
+      if (memo[c]) return memo[c];
+      var meglio = [Infinity, n], s = 0;
+      if (k === 1) { for (var i = da; i < n; i++) s += r[i]; return memo[c] = [Math.pow(s - media, 2), n]; }
+      for (var f = da + 1; f <= n - k + 1; f++) {
+        s += r[f - 1];
+        var costo = Math.pow(s - media, 2) + dividi(f, k - 1)[0];
+        if (costo < meglio[0]) meglio = [costo, f];
+      }
+      return memo[c] = meglio;
+    }
+    for (var da = 0, k = righe; k > 0; k--) {
+      var fine = dividi(da, k)[1], somma = 0, x;
+      for (x = da; x < fine; x++) somma += r[x];
+      for (x = da; x < fine; x++) ol.children[x].style.width = Math.floor((W - g * (fine - da - 1)) * r[x] / somma * 100) / 100 - 0.02 + "px";
+      da = fine;
+    }
+  }
+  if (window.ResizeObserver) new ResizeObserver(provino).observe($("provino")); else window.addEventListener("resize", provino);
+  provino();
 
   /* Ascolto */
   function vicino(da, passo) {
@@ -108,7 +137,7 @@
     suona(i);
     vai(i);
   }
-  function vai(i) { $("brano-" + BRANI[i].numero).scrollIntoView({ behavior: fermo.matches ? "auto" : "smooth" }); }
+  function vai(i) { if (vista === "disco") $("brano-" + BRANI[i].numero).scrollIntoView({ behavior: fermo.matches ? "auto" : "smooth" }); }
   function minuti(s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
   function aggiorna() {
     var va = ora >= 0 && !audio.paused;
@@ -140,12 +169,61 @@
   $("play").addEventListener("click", alterna);
   $("prima").addEventListener("click", function () { salta(-1); });
   $("dopo").addEventListener("click", function () { salta(1); });
+  $("cosa").addEventListener("click", function () {
+    if (ora < 0) return;
+    var h = "#brano-" + BRANI[ora].numero;
+    clic = true;
+    if (location.hash === h) { clic = false; strada(false); } else location.hash = h;
+  });
   $("ascolta-tutto").addEventListener("click", function () {
     if (ora >= 0) return alterna();
     var i = vicino(-1, 1);
     suona(i);
     vai(i);
   });
+
+  /* Le tre parti del sito stanno in una pagina sola: passando dall'una
+     all'altra la musica continua e il punto del disco resta memorizzato */
+  var TITOLI = { disco: "Welcome to Myself, Martino Pirella", progetto: "Il progetto, Welcome to Myself", crediti: "Crediti, Welcome to Myself" };
+  var vista = "disco", punto = 0, indietro = false;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.addEventListener("scroll", function () { if (vista === "disco") punto = window.scrollY; }, { passive: true });
+  function mostra(nuova, meta, primo) {
+    var torna = indietro;
+    indietro = false;
+    function cambia() {
+      var resta = punto;
+      vista = "";
+      ["disco", "progetto", "crediti"].forEach(function (v) { $("vista-" + v).hidden = v !== nuova; });
+      document.querySelectorAll(".alto nav a").forEach(function (a) {
+        if (a.dataset.vista === nuova && nuova !== "disco") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      });
+      document.title = TITOLI[nuova];
+      if (nuova === "disco" && torna) window.scrollTo({ top: resta, behavior: "instant" });
+      else if (meta) meta.scrollIntoView({ behavior: "instant" });
+      else window.scrollTo({ top: 0, behavior: "instant" });
+      vista = nuova;
+      if (!primo && nuova !== "disco") $("vista-" + nuova).querySelector("h1").focus({ preventScroll: true });
+    }
+    if (document.startViewTransition && !primo && !fermo.matches) document.startViewTransition(cambia); else cambia();
+  }
+  function strada(primo) {
+    var h = location.hash.slice(1);
+    if (h === "progetto" || h === "crediti") { if (vista !== h || primo) mostra(h, null, primo); return; }
+    var meta = h && h !== "inizio" ? $(h) : null;
+    if (vista !== "disco" || primo) mostra("disco", meta, primo);
+    else if (indietro) indietro = false;
+    else if (meta) meta.scrollIntoView({ behavior: fermo.matches ? "auto" : "smooth" });
+    else window.scrollTo({ top: 0, behavior: fermo.matches ? "auto" : "smooth" });
+  }
+  var clic = false;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    clic = true;
+    if (a.getAttribute("href") === location.hash) { e.preventDefault(); clic = false; var h = a.hash.slice(1); if (h === vista) window.scrollTo({ top: 0, behavior: "smooth" }); else strada(false); }
+  });
+  window.addEventListener("hashchange", function () { indietro = !clic; clic = false; strada(false); });
 
   /* Film */
   function codice(link) {
@@ -165,4 +243,5 @@
   $("film").addEventListener("close", function () { $("schermo").replaceChildren(); });
 
   aggiorna();
+  strada(true);
 })();
