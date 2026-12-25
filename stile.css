@@ -189,4 +189,11 @@ dialog iframe{width:100%;height:100%;border:0}
 .cond-menu a,.cond-menu button{display:flex;align-items:center;min-height:46px;padding:0 18px;border:0;background:none;font:inherit;font-size:17px;font-weight:500;color:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
 .cond-menu a:hover,.cond-menu button:hover,.cond-menu :focus-visible{background:#1a1a1a;color:#fff;outline:0}
 .cond-menu.a-destra{left:auto;right:0}.cond-menu.in-su{top:auto;bottom:calc(100% + 6px)}
-.comandi-disco .cond{display:block}.comandi-disco .cond>.vuoto{width:100%;background:none}.comandi-disco .cond>.vuoto:hover,.comandi-disco .cond>.vuoto[aria-expanded=true]{background:var(--scuro)}.comandi-disco .cond>.vuoto[aria-expanded=true]{color:var(--chiaro)}.comandi-disco .cond-menu{min-width:100%}
+/* Nel menu in alto: la parola sul computer, il simbolo sul telefono */
+.alto .cond>button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:inherit;color:inherit}
+.alto .cond>button:hover,.alto .cond>button[aria-expanded=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.alto .cond svg{display:none}
+.alto .cond-menu a{min-height:46px}
+@media(max-width:620px){.alto .cond>button>span{display:none}.alto .cond svg{display:block}.alto .cond>button{min-width:32px;justify-content:flex-end}}
+.alto a{white-space:nowrap}
+@media(max-width:365px){.alto{font-size:14px}.alto nav{gap:5px}.alto .cond>button{min-width:26px}}
