@@ -64,6 +64,10 @@
       comandi.append(film);
     }
 
+    var cond = el("span", { "class": "cond" });
+    cond.append(el("button", { type: "button", "class": "filo", "aria-expanded": "false", "aria-label": "Condividi " + b.titolo, "data-condividi": "https://welcometomyself.martinopirella.com/#" + id, "data-titolo": b.titolo + ", Martino Pirella" }, "Condividi"));
+    comandi.append(cond);
+
     blocco.append(el("span", { "class": "numero" }, b.numero), el("h2", { id: id + "-titolo" }, b.titolo),
       el("p", { "class": "presentazione" }, b.presentazione.trim()), comandi);
     s.append(foto, blocco, versi);
