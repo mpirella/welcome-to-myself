@@ -1,2 +1,67 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><title>Welcome to Myself</title><meta http-equiv="refresh" content="0; url=index.html#crediti"><script>location.replace("index.html#crediti")</script></head><body><a href="index.html#crediti">Continua</a></body></html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crediti, Welcome to Myself</title>
+<meta name="description" content="Chi ha fatto cosa in Welcome to Myself.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Crediti, Welcome to Myself">
+<meta property="og:description" content="Chi ha fatto cosa in Welcome to Myself.">
+<!-- Se il sito va su un altro indirizzo, cambiare questa riga -->
+<meta property="og:image" content="https://welcometomyself.martinopirella.com/foto/00-copertina.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="foto/provino/11-una-spunta-sola.jpg">
+<link rel="preload" href="font/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css?v=20">
+</head>
+<body>
+
+<header class="alto">
+  <a class="casa" href="index.html">Martino Pirella</a>
+  <nav aria-label="Principale"><a href="https://autoritratto.martinopirella.com">I tre dischi</a><a href="index.html#brani">I brani</a><a href="progetto.html">Il progetto</a><a href="crediti.html">Crediti</a><span class="cond"><button type="button" aria-expanded="false" aria-label="Condividi" data-condividi="https://welcometomyself.martinopirella.com/" data-titolo="Welcome to Myself, il terzo disco di Martino Pirella"><span>Condividi</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M6 11H4v10h16V11h-2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button></span></nav>
+</header>
+
+<div id="contenuto">
+<main>
+  <h1 class="titolo" tabindex="-1">Crediti</h1>
+  <dl class="crediti-elenco">
+    <div class="due"><dt>Ideazione, direzione e produzione artistica</dt><dd>Martino Pirella</dd></div>
+    <div class="due"><dt>Fotografie</dt><dd>Martino Pirella<span>Autoritratti, dal 2008 a oggi. <a href="progetto.html#mostre">Le mostre</a></span></dd></div>
+    <div class="due"><dt>Testi</dt><dd>Martino Pirella con ChatGPT</dd></div>
+    <div class="due"><dt>Musiche e arrangiamenti</dt><dd>Generati con Suno<span>Sotto la direzione artistica di Martino Pirella</span></dd></div>
+    <div class="due"><dt>Voce</dt><dd>Riproduzione digitale della voce di Martino Pirella</dd></div>
+    <div class="due"><dt>Film “Sera che sembra mattina”</dt><dd>Martino Pirella con ChatGPT, Claude e Suno</dd></div>
+    <div class="due"><dt>Progetto grafico e sito</dt><dd>Martino Pirella con Claude</dd></div>
+  </dl>
+  <p class="firma">Roma, dicembre 2026. Testi, fotografie e progetto © 2026 Martino Pirella</p>
+</main>
+</div>
+
+<footer class="scuro">
+  <ul>
+    <li><a href="https://fotomaiscattate.martinopirella.com" target="_blank" rel="noopener"><span>Le foto mai scattate</span><span>il bambino e il ragazzo</span></a></li>
+    <li><a href="https://nuoveparole.martinopirella.com" target="_blank" rel="noopener"><span>Nuove parole</span><span>l'uomo di quarant'anni</span></a></li>
+    <li><a href="index.html"><span>Welcome to Myself</span><span>l'uomo di oggi</span></a></li>
+  </ul>
+  <p class="crediti">Fotografie e film di Martino Pirella. Testi con ChatGPT, musica con Suno. <a href="progetto.html">Il progetto</a>, <a href="crediti.html">crediti completi</a>.</p>
+</footer>
+
+<div class="barra" id="barra" role="region" aria-label="Ascolto" hidden>
+  <button type="button" id="prima" aria-label="Brano precedente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1h3v16H1zM17 1v16L5 9z"/></svg></button>
+  <button type="button" id="play" aria-label="Riproduci"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M1 1l18 10L1 21z"/></svg></button>
+  <button type="button" id="dopo" aria-label="Brano successivo"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M14 1h3v16h-3zM1 1l12 8L1 17z"/></svg></button>
+  <a class="cosa" id="cosa" href="index.html" title="Vai al brano"></a>
+  <input type="range" id="linea" min="0" max="1000" value="0" aria-label="Avanzamento del brano">
+  <span class="tempo" id="tempo"></span>
+</div>
+
+<dialog id="film" tabindex="-1" aria-label="Film"><button type="button" class="filo" id="chiudi-film">Chiudi il film</button><div id="schermo" style="display:grid"></div></dialog>
+
+<script src="brani.js?v=11"></script>
+<script src="sito.js?v=20"></script>
+<script src="condividi.js?v=1"></script>
+</body>
+</html>

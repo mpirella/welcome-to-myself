@@ -1,92 +1,81 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var el = function (tag, attr, testo) {
-    var e = document.createElement(tag);
-    for (var k in attr || {}) e.setAttribute(k, attr[k]);
-    if (testo != null) e.textContent = testo;
-    return e;
-  };
   var fermo = window.matchMedia("(prefers-reduced-motion: reduce)");
   var ICONA_PLAY = "M1 1l18 10L1 21z", ICONA_PAUSA = "M2 1h6v20H2zM12 1h6v20h-6z";
+  var BASE = new URL(".", document.currentScript.src).href; // la cartella del sito
+  var web = location.protocol !== "file:";
 
-  var audio = new Audio();
+  /* Testata, piede e barra restano fissi mentre cambia la pagina: i loro indirizzi diventano completi */
+  document.querySelectorAll(".alto a, footer a, .barra a, link[rel=icon]").forEach(function (a) { a.href = a.href; });
+
+  /* Ascolto */
+  var audio = new Audio(), ora = -1;
   audio.preload = "none";
-  var ora = -1; // indice del brano in ascolto
-
-  /* Costruzione della pagina */
-  BRANI.forEach(function (b, i) {
-    var nome = b.foto + ".jpg", id = "brano-" + b.numero;
-
-    var li = el("li", { style: "--r:" + (b.larghezza / b.altezza).toFixed(4) }), a = el("a", { href: "#" + id });
-    a.append(el("img", { src: "foto/provino/" + nome, alt: "", height: 360, width: Math.round(360 * b.larghezza / b.altezza) }),
-      el("span", {}, b.numero + " " + b.titolo));
-    li.append(a);
-    $("provino").append(li);
-
-    var s = el("section", { id: id, "class": "brano " + (i % 2 ? "chiaro" : "scuro"), "aria-labelledby": id + "-titolo" });
-    s.style.setProperty("--r", (b.larghezza / b.altezza).toFixed(4));
-    s.style.setProperty("--max", b.massimo ? b.massimo + "px" : "900px");
-
-    var foto = el("div", { "class": "foto" });
-    var gr = Math.min(1, 2000 / Math.max(b.larghezza, b.altezza)), me = Math.min(1, 1000 / Math.max(b.larghezza, b.altezza));
-    foto.append(el("img", {
-      loading: "lazy", alt: b.descrizione, width: b.larghezza, height: b.altezza,
-      sizes: "(max-width:820px) 100vw, 52vw",
-      srcset: "foto/medie/" + nome + " " + Math.round(b.larghezza * me) + "w, foto/grandi/" + nome + " " + Math.max(Math.round(b.larghezza * gr), Math.round(b.larghezza * me) + 1) + "w",
-      src: "foto/medie/" + nome
-    }));
-
-    var blocco = el("div", { "class": "blocco" }), comandi = el("div", { "class": "comandi" });
-    b.pulsante = el("button", { type: "button", "class": "pieno", disabled: "" }, "In arrivo");
-    b.pulsante.addEventListener("click", function () { i === ora ? alterna() : suona(i); });
-    comandi.append(b.pulsante);
-
-    if (b.suno) comandi.append(el("a", { href: b.suno, target: "_blank", rel: "noopener", "class": "filo", style: "display:inline-flex;align-items:center" }, "Ascolta su Suno"));
-
-    var versi = el("div", { "class": "versi", id: id + "-versi", hidden: "" });
-    b.testo.trim().split(/\n\s*\n/).forEach(function (strofa) { versi.append(el("p", {}, strofa)); });
-    var leggi = el("button", { type: "button", "class": "filo", "aria-expanded": "false", "aria-controls": id + "-versi" }, "Leggi il testo");
-    leggi.addEventListener("click", function () {
-      var apri = versi.hidden;
-      versi.hidden = !apri;
-      s.classList.toggle("aperto", apri);
-      leggi.textContent = apri ? "Chiudi il testo" : "Leggi il testo";
-      leggi.setAttribute("aria-expanded", apri);
-      s.scrollIntoView({ behavior: "auto", block: "start" });
-    });
-    comandi.append(leggi);
-
-    if ("film" in b) {
-      var film = el("button", { type: "button", "class": "filo" }, b.film ? "Guarda il film" : "Film in arrivo");
-      film.disabled = !b.film;
-      film.addEventListener("click", function () { apriFilm(b, film); });
-      comandi.append(film);
+  function pagina(i) { return BASE + "brani/" + BRANI[i].foto + ".html"; }
+  function pulito(u) { return u.replace(/[?#].*$/, "").replace(/(index)?\.html$/, ""); }
+  function qui() { /* numero del brano aperto, -1 se siamo altrove */
+    var p = pulito(location.href);
+    for (var i = 0; i < BRANI.length; i++) if (pulito(pagina(i)) === p) return i;
+    return -1;
+  }
+  function suona(i) {
+    ora = i;
+    audio.src = BASE + "audio/" + BRANI[i].foto + ".mp3";
+    $("barra").hidden = false;
+    document.body.classList.add("ascolta");
+    $("cosa").textContent = BRANI[i].numero + " " + BRANI[i].titolo;
+    $("cosa").href = pagina(i);
+    avvia();
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: BRANI[i].titolo, artist: "Martino Pirella", album: "Welcome to Myself",
+        artwork: [{ src: BASE + "foto/00-copertina.jpg", sizes: "1200x1200", type: "image/jpeg" }]
+      });
     }
-
-    var cond = el("span", { "class": "cond" });
-    cond.append(el("button", { type: "button", "class": "filo", "aria-expanded": "false", "aria-label": "Condividi " + b.titolo, "data-condividi": "https://welcometomyself.martinopirella.com/#" + id, "data-titolo": b.titolo + ", Martino Pirella" }, "Condividi"));
-    comandi.append(cond);
-
-    blocco.append(el("span", { "class": "numero" }, b.numero), el("h2", { id: id + "-titolo" }, b.titolo),
-      el("p", { "class": "presentazione" }, b.presentazione.trim()), comandi);
-    s.append(foto, blocco, versi);
-    $("lista").append(s);
-
-    /* Il pulsante si accende da solo se il file mp3 esiste */
-    var prova = new Audio();
-    prova.preload = "metadata";
-    prova.addEventListener("loadedmetadata", function () {
-      b.pronto = true;
-      prova.removeAttribute("src");
-      aggiorna();
-    }, { once: true });
-    prova.src = "audio/" + b.foto + ".mp3";
-  });
+  }
+  function avvia() { var p = audio.play(); if (p) p.catch(aggiorna); }
+  function alterna() { audio.paused ? avvia() : audio.pause(); }
+  function salta(passo) {
+    var i = ora + passo, segue = qui() === ora;
+    if (i < 0 || i >= BRANI.length) return;
+    suona(i);
+    if (segue && web) vai(pagina(i)); // chi sta leggendo il brano in ascolto passa al successivo
+  }
+  function minuti(s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+  function aggiorna() {
+    var va = ora >= 0 && !audio.paused;
+    document.querySelectorAll("[data-suona]").forEach(function (b) {
+      var suo = b.dataset.suona === "tutto" || +b.dataset.suona === ora;
+      b.textContent = va && suo ? "Pausa" : "Ascolta";
+    });
+    $("play").setAttribute("aria-label", va ? "Pausa" : "Riproduci");
+    $("play").querySelector("path").setAttribute("d", va ? ICONA_PAUSA : ICONA_PLAY);
+    $("prima").disabled = ora <= 0;
+    $("dopo").disabled = ora < 0 || ora >= BRANI.length - 1;
+  }
+  function tempo() {
+    var p = audio.duration ? audio.currentTime / audio.duration : 0;
+    $("linea").value = p * 1000;
+    $("linea").style.setProperty("--p", p * 100 + "%");
+    $("linea").setAttribute("aria-valuetext", minuti(audio.currentTime) + " di " + minuti(audio.duration));
+    $("tempo").textContent = minuti(audio.currentTime) + " / " + minuti(audio.duration);
+  }
+  audio.addEventListener("play", aggiorna);
+  audio.addEventListener("pause", aggiorna);
+  audio.addEventListener("timeupdate", tempo);
+  audio.addEventListener("loadedmetadata", tempo);
+  audio.addEventListener("ended", function () { salta(1); });
+  $("linea").addEventListener("input", function () { if (audio.duration) { audio.currentTime = this.value / 1000 * audio.duration; tempo(); } });
+  $("play").addEventListener("click", alterna);
+  $("prima").addEventListener("click", function () { salta(-1); });
+  $("dopo").addEventListener("click", function () { salta(1); });
 
   /* Provino: divide le foto in righe equilibrate, tutte larghe quanto la pagina */
   function provino() {
-    var ol = $("provino"), W = ol.clientWidth, g = parseFloat(getComputedStyle(ol).columnGap) || 0;
+    var ol = $("provino");
+    if (!ol) return;
+    var W = ol.clientWidth, g = parseFloat(getComputedStyle(ol).columnGap) || 0;
     if (!W) return;
     var r = BRANI.map(function (b) { return b.larghezza / b.altezza; }), n = r.length;
     var tot = r.reduce(function (a, b) { return a + b; }, 0);
@@ -111,144 +100,93 @@
       da = fine;
     }
   }
-  if (window.ResizeObserver) new ResizeObserver(provino).observe($("provino")); else window.addEventListener("resize", provino);
-  provino();
+  window.addEventListener("resize", provino);
 
-  /* Ascolto */
-  function vicino(da, passo) {
-    for (var i = da + passo; i >= 0 && i < BRANI.length; i += passo) if (BRANI[i].pronto) return i;
-    return -1;
-  }
-  function suona(i) {
-    ora = i;
-    audio.src = "audio/" + BRANI[i].foto + ".mp3";
-    $("barra").hidden = false;
-    document.body.classList.add("ascolta");
-    $("cosa").textContent = BRANI[i].numero + " " + BRANI[i].titolo;
-    avvia();
-    if ("mediaSession" in navigator && window.MediaMetadata) {
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title: BRANI[i].titolo, artist: "Martino Pirella", album: "Welcome to Myself",
-        artwork: [{ src: new URL("foto/00-copertina.jpg", location.href).href, sizes: "1200x1200", type: "image/jpeg" }]
-      });
-    }
-  }
-  function avvia() { var p = audio.play(); if (p) p.catch(aggiorna); }
-  function alterna() { audio.paused ? avvia() : audio.pause(); }
-  function salta(passo) {
-    var i = vicino(ora, passo);
-    if (i < 0) return;
-    suona(i);
-    vai(i);
-  }
-  function vai(i) { if (vista === "disco") $("brano-" + BRANI[i].numero).scrollIntoView({ behavior: fermo.matches ? "auto" : "smooth" }); }
-  function minuti(s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
-  function aggiorna() {
-    var va = ora >= 0 && !audio.paused;
-    BRANI.forEach(function (b, i) {
-      b.pulsante.disabled = !b.pronto;
-      b.pulsante.textContent = !b.pronto ? "In arrivo" : i === ora && va ? "Pausa" : "Ascolta";
+  /* Cambio di pagina senza fermare la musica: si sostituisce solo la parte centrale.
+     Se qualcosa non va, il link si apre nel modo normale. */
+  var turno = 0, corrente = location.href.replace(/#.*$/, "");
+  function prepara() {
+    provino();
+    aggiorna();
+    var p = pulito(location.href);
+    document.querySelectorAll(".alto nav a").forEach(function (a) {
+      if (!a.hash && pulito(a.href) === p) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    var primo = vicino(-1, 1);
-    $("ascolta-tutto").disabled = primo < 0;
-    $("ascolta-tutto").textContent = primo < 0 ? "In arrivo" : va ? "Pausa" : "Ascolta";
-    $("play").setAttribute("aria-label", va ? "Pausa" : "Riproduci");
-    $("play").querySelector("path").setAttribute("d", va ? ICONA_PAUSA : ICONA_PLAY);
-    $("prima").disabled = vicino(ora, -1) < 0;
-    $("dopo").disabled = ora < 0 || vicino(ora, 1) < 0;
   }
-  function tempo() {
-    var p = audio.duration ? audio.currentTime / audio.duration : 0;
-    $("linea").value = p * 1000;
-    $("linea").style.setProperty("--p", p * 100 + "%");
-    $("linea").setAttribute("aria-valuetext", minuti(audio.currentTime) + " di " + minuti(audio.duration));
-    $("tempo").textContent = minuti(audio.currentTime) + " / " + minuti(audio.duration);
+  function posto(y) { /* dove fermarsi: all'ancora, al punto di prima o in cima */
+    var meta = location.hash && $(location.hash.slice(1));
+    if (y != null) window.scrollTo({ top: y, behavior: "instant" });
+    else if (meta) meta.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
   }
-  audio.addEventListener("play", aggiorna);
-  audio.addEventListener("pause", aggiorna);
-  audio.addEventListener("timeupdate", tempo);
-  audio.addEventListener("loadedmetadata", tempo);
-  audio.addEventListener("ended", function () { salta(1); });
-  $("linea").addEventListener("input", function () { if (audio.duration) { audio.currentTime = this.value / 1000 * audio.duration; tempo(); } });
-  $("play").addEventListener("click", alterna);
-  $("prima").addEventListener("click", function () { salta(-1); });
-  $("dopo").addEventListener("click", function () { salta(1); });
-  $("cosa").addEventListener("click", function () {
-    if (ora < 0) return;
-    var h = "#brano-" + BRANI[ora].numero;
-    clic = true;
-    if (location.hash === h) { clic = false; strada(false); } else location.hash = h;
-  });
-  $("ascolta-tutto").addEventListener("click", function () {
-    if (ora >= 0) return alterna();
-    var i = vicino(-1, 1);
-    suona(i);
-    vai(i);
-  });
+  function ricorda() { history.replaceState({ y: window.scrollY }, ""); }
+  function mostra(url, y, nuova) {
+    var mio = ++turno;
+    return fetch(url.replace(/#.*$/, "")).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (t) {
+      if (mio !== turno) return;
+      var d = new DOMParser().parseFromString(t, "text/html"), parte = d.getElementById("contenuto");
+      if (!parte) throw 0;
+      function cambia() {
+        if (nuova) { ricorda(); history.pushState({}, "", url.replace(/index\.html/, "").replace(/\.html/, "")); }
+        corrente = location.href.replace(/#.*$/, "");
+        $("contenuto").replaceChildren.apply($("contenuto"), Array.from(document.adoptNode(parte).childNodes));
+        document.title = d.title;
+        prepara();
+        posto(y);
+        var h = $("contenuto").querySelector("h1[tabindex]");
+        if (h && !location.hash) h.focus({ preventScroll: true });
+      }
+      if (document.startViewTransition && !fermo.matches) document.startViewTransition(cambia); else cambia();
+    }).catch(function () { if (mio === turno) nuova ? location.assign(url) : location.reload(); });
+  }
+  function vai(url) { return mostra(url, null, true); }
+  if (web && "scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+    var attesa;
+    window.addEventListener("scroll", function () { clearTimeout(attesa); attesa = setTimeout(function () { if (location.href.replace(/#.*$/, "") === corrente) ricorda(); }, 150); }, { passive: true });
+    window.addEventListener("popstate", function (ev) {
+      var y = ev.state && ev.state.y;
+      if (location.href.replace(/#.*$/, "") === corrente) posto(y); else mostra(location.href, y, false);
+    });
+  }
 
-  /* Le tre parti del sito stanno in una pagina sola: passando dall'una
-     all'altra la musica continua e il punto del disco resta memorizzato */
-  var TITOLI = { disco: "Welcome to Myself, Martino Pirella", progetto: "Il progetto, Welcome to Myself", crediti: "Crediti, Welcome to Myself" };
-  var vista = "disco", punto = 0, indietro = false;
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  window.addEventListener("scroll", function () { if (vista === "disco") punto = window.scrollY; }, { passive: true });
-  function mostra(nuova, meta, primo) {
-    var torna = indietro;
-    indietro = false;
-    function cambia() {
-      var resta = punto;
-      vista = "";
-      ["disco", "progetto", "crediti"].forEach(function (v) { $("vista-" + v).hidden = v !== nuova; });
-      document.querySelectorAll(".alto nav a").forEach(function (a) {
-        if (a.dataset.vista === nuova && nuova !== "disco") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-      });
-      document.title = TITOLI[nuova];
-      if (nuova === "disco" && torna) window.scrollTo({ top: resta, behavior: "instant" });
-      else if (meta) meta.scrollIntoView({ behavior: "instant" });
-      else window.scrollTo({ top: 0, behavior: "instant" });
-      vista = nuova;
-      if (!primo && nuova !== "disco") $("vista-" + nuova).querySelector("h1").focus({ preventScroll: true });
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest && ev.target.closest("[data-suona],[data-film],a[href]");
+    if (!t) return;
+    if (t.dataset.suona) {
+      if (t.dataset.suona === "tutto") { if (ora >= 0) alterna(); else { suona(0); if (web) vai(pagina(0)); } }
+      else if (+t.dataset.suona === ora) alterna(); else suona(+t.dataset.suona);
+      return;
     }
-    if (document.startViewTransition && !primo && !fermo.matches) document.startViewTransition(cambia); else cambia();
-  }
-  function strada(primo) {
-    var h = location.hash.slice(1);
-    if (h === "progetto" || h === "crediti") { if (vista !== h || primo) mostra(h, null, primo); return; }
-    var meta = h && h !== "inizio" ? $(h) : null;
-    if (vista !== "disco" || primo) mostra("disco", meta, primo);
-    else if (indietro) indietro = false;
-    else if (meta) meta.scrollIntoView({ behavior: fermo.matches ? "auto" : "smooth" });
-    else window.scrollTo({ top: 0, behavior: fermo.matches ? "auto" : "smooth" });
-  }
-  var clic = false;
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a) return;
-    clic = true;
-    if (a.getAttribute("href") === location.hash) { e.preventDefault(); clic = false; var h = a.hash.slice(1); if (h === vista) window.scrollTo({ top: 0, behavior: "smooth" }); else strada(false); }
+    if (t.dataset.film) { apriFilm(t); return; }
+    if (!web || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || t.target) return;
+    if (t.href.indexOf(BASE) !== 0 || /\.pdf$/.test(t.pathname)) return;
+    ev.preventDefault();
+    if (pulito(t.href) === pulito(location.href)) {
+      if (t.hash !== location.hash) { ricorda(); history.pushState({}, "", t.hash || location.pathname); }
+      var meta = t.hash && $(t.hash.slice(1)), modo = fermo.matches ? "auto" : "smooth";
+      if (meta) meta.scrollIntoView({ behavior: modo }); else window.scrollTo({ top: 0, behavior: modo });
+    } else vai(t.href);
   });
-  window.addEventListener("hashchange", function () { indietro = !clic; clic = false; strada(false); });
 
   /* Film */
-  function codice(link) {
-    var m = String(link).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
-    return m ? m[1] : link;
-  }
   function apriFilm(b) {
     audio.pause();
     /* Dalla copia sul computer, senza indirizzo web, YouTube rifiuta il video: si apre sul suo sito */
-    if (location.protocol === "file:") { window.open(b.film, "_blank"); return; }
-    $("schermo").replaceChildren(el("iframe", {
-      src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(codice(b.film)) + "?autoplay=1&rel=0",
-      title: "Film: " + b.titolo, allow: "autoplay; fullscreen; encrypted-media; picture-in-picture",
-      allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin"
-    }));
+    if (!web) { window.open(b.dataset.film, "_blank"); return; }
+    var m = b.dataset.film.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/), f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(m ? m[1] : b.dataset.film) + "?autoplay=1&rel=0";
+    f.title = "Film: " + b.dataset.nome;
+    f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    $("schermo").replaceChildren(f);
     $("film").showModal();
     $("film").focus();
   }
   $("chiudi-film").addEventListener("click", function () { $("film").close(); });
   $("film").addEventListener("close", function () { $("schermo").replaceChildren(); });
 
-  aggiorna();
-  strada(true);
+  prepara();
+  if (web) posto(history.state && history.state.y);
 })();

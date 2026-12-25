@@ -15,16 +15,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="foto/provino/11-una-spunta-sola.jpg">
 <link rel="preload" href="font/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stile.css?v=16">
+<link rel="stylesheet" href="stile.css?v=20">
+<script>
+/* Gli indirizzi di prima (#progetto, #crediti, #brano-05) portano alle pagine nuove */
+(function(){var h=location.hash.slice(1),n=["01-welcome-to-myself","02-dopo-bologna","03-dieci-per-cento","04-ultima-ora","05-media-geometrica","06-il-minimo-sforzo","07-la-faccia-giusta","08-soltanto-due-mani","09-capotavola","10-un-posto-vuoto","11-una-spunta-sola","12-la-stessa-terra","13-sera-che-sembra-mattina"],m=h.match(/^brano-(\d\d)/);
+if(h==="progetto"||h==="crediti")location.replace(h+".html");else if(m&&n[m[1]-1])location.replace("brani/"+n[m[1]-1]+".html");})();
+</script>
 </head>
 <body>
 
 <header class="alto">
-  <a class="casa" href="#inizio">Martino Pirella</a>
-  <nav aria-label="Principale"><a href="https://autoritratto.martinopirella.com">I tre dischi</a><a href="#brani" data-vista="disco">I brani</a><a href="#progetto" data-vista="progetto">Il progetto</a><a href="#crediti" data-vista="crediti">Crediti</a><span class="cond"><button type="button" aria-expanded="false" aria-label="Condividi" data-condividi="https://welcometomyself.martinopirella.com/" data-titolo="Welcome to Myself, il terzo disco di Martino Pirella"><span>Condividi</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M6 11H4v10h16V11h-2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button></span></nav>
+  <a class="casa" href="index.html">Martino Pirella</a>
+  <nav aria-label="Principale"><a href="https://autoritratto.martinopirella.com">I tre dischi</a><a href="index.html#brani">I brani</a><a href="progetto.html">Il progetto</a><a href="crediti.html">Crediti</a><span class="cond"><button type="button" aria-expanded="false" aria-label="Condividi" data-condividi="https://welcometomyself.martinopirella.com/" data-titolo="Welcome to Myself, il terzo disco di Martino Pirella"><span>Condividi</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M6 11H4v10h16V11h-2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button></span></nav>
 </header>
 
-<div class="vista" id="vista-disco">
+<div id="contenuto">
 <div class="testata">
   <h1><span>Welcome</span> <span>to</span> <span>Myself</span></h1>
   <img src="foto/medie/00-apertura.jpg" srcset="foto/medie/00-apertura.jpg 1000w, foto/grandi/00-apertura.jpg 2000w" sizes="(max-width:820px) 100vw, 1080px" width="2000" height="1449" alt="Martino Pirella a torso nudo, in bianco e nero su fondo bianco. La doppia esposizione gli dà quattro braccia aperte.">
@@ -33,94 +38,52 @@
 
 <main>
   <section class="intro" aria-label="Presentazione del disco">
-    <div class="comandi-disco"><button type="button" class="pieno grande" id="ascolta-tutto" disabled>In arrivo</button> <a class="vuoto" href="booklet.pdf" target="_blank" rel="noopener">Sfoglia il booklet</a></div>
+    <div class="comandi-disco"><button type="button" class="pieno grande" data-suona="tutto">Ascolta</button> <a class="vuoto" href="booklet.pdf" target="_blank" rel="noopener">Sfoglia il booklet</a></div>
     <div class="parole">
       <p>Questo è il terzo album che realizzo con l’intelligenza artificiale. In tutti e tre ho messo in parole e in musica cose mie: ricordi, scritti, pensieri.</p>
       <p>Il primo, <a href="https://fotomaiscattate.martinopirella.com" target="_blank" rel="noopener"><em>Le foto mai scattate</em></a>, parte dai ricordi: il bambino e il ragazzo che sono stato. Il secondo, <a href="https://nuoveparole.martinopirella.com" target="_blank" rel="noopener"><em>Nuove parole</em></a>, nasce dal mio blog ed è il ritratto di un uomo di quarant’anni.</p>
       <p><strong>Welcome to Myself è l’uomo che sono oggi, a 64 anni.</strong></p>
       <p>Sono tredici canzoni sul tempo, la stanchezza, il lavoro, gli affetti, la paura, e anche sull’intelligenza artificiale. Ognuna è una sosta: mi fermo e mi guardo, come in un autoscatto.</p>
-      <p class="nota">Le fotografie invece le ho scattate io. Sono tutti autoritratti, da un lavoro che porto avanti dal 2008. <a href="#progetto">La storia è qui</a>.</p>
+      <p class="nota">Le fotografie invece le ho scattate io. Sono tutti autoritratti, da un lavoro che porto avanti dal 2008. <a href="progetto.html">La storia è qui</a>.</p>
     </div>
   </section>
 
-  <nav class="provino scuro" id="brani" aria-label="I brani"><h2>I brani</h2><ol id="provino"></ol></nav>
+  <nav class="provino scuro" id="brani" aria-label="I brani"><h2>I brani</h2><ol id="provino">
+    <li style="--r:0.8175"><a href="brani/01-welcome-to-myself.html"><img src="foto/provino/01-welcome-to-myself.jpg" alt="" width="294" height="360"><span>01 Welcome to Myself</span></a></li>
+    <li style="--r:1.3333"><a href="brani/02-dopo-bologna.html"><img src="foto/provino/02-dopo-bologna.jpg" alt="" width="480" height="360"><span>02 Dopo Bologna</span></a></li>
+    <li style="--r:1.0000"><a href="brani/03-dieci-per-cento.html"><img src="foto/provino/03-dieci-per-cento.jpg" alt="" width="360" height="360"><span>03 10%</span></a></li>
+    <li style="--r:1.3333"><a href="brani/04-ultima-ora.html"><img src="foto/provino/04-ultima-ora.jpg" alt="" width="480" height="360"><span>04 L’ultima ora</span></a></li>
+    <li style="--r:1.0000"><a href="brani/05-media-geometrica.html"><img src="foto/provino/05-media-geometrica.jpg" alt="" width="360" height="360"><span>05 Media geometrica</span></a></li>
+    <li style="--r:1.3333"><a href="brani/06-il-minimo-sforzo.html"><img src="foto/provino/06-il-minimo-sforzo.jpg" alt="" width="480" height="360"><span>06 Il minimo sforzo</span></a></li>
+    <li style="--r:1.0025"><a href="brani/07-la-faccia-giusta.html"><img src="foto/provino/07-la-faccia-giusta.jpg" alt="" width="361" height="360"><span>07 La faccia giusta</span></a></li>
+    <li style="--r:0.6679"><a href="brani/08-soltanto-due-mani.html"><img src="foto/provino/08-soltanto-due-mani.jpg" alt="" width="240" height="360"><span>08 Soltanto due mani</span></a></li>
+    <li style="--r:0.9288"><a href="brani/09-capotavola.html"><img src="foto/provino/09-capotavola.jpg" alt="" width="334" height="360"><span>09 Capotavola</span></a></li>
+    <li style="--r:1.3333"><a href="brani/10-un-posto-vuoto.html"><img src="foto/provino/10-un-posto-vuoto.jpg" alt="" width="480" height="360"><span>10 Un posto vuoto</span></a></li>
+    <li style="--r:0.6867"><a href="brani/11-una-spunta-sola.html"><img src="foto/provino/11-una-spunta-sola.jpg" alt="" width="247" height="360"><span>11 Una spunta sola</span></a></li>
+    <li style="--r:0.7500"><a href="brani/12-la-stessa-terra.html"><img src="foto/provino/12-la-stessa-terra.jpg" alt="" width="270" height="360"><span>12 La stessa terra</span></a></li>
+    <li style="--r:1.3460"><a href="brani/13-sera-che-sembra-mattina.html"><img src="foto/provino/13-sera-che-sembra-mattina.jpg" alt="" width="485" height="360"><span>13 Sera che sembra mattina</span></a></li>
+  </ol></nav>
 
-  <div id="lista"></div>
-  <noscript><p style="padding:40px">Per ascoltare i brani serve JavaScript attivo nel browser.</p></noscript>
 
   <div class="chiusura scuro"><img loading="lazy" src="foto/medie/14-chiusura.jpg" srcset="foto/medie/14-chiusura.jpg 1000w, foto/grandi/14-chiusura.jpg 2000w" sizes="100vw" width="2000" height="1333" alt="Una stanza vuota, il parquet lucido, una finestra. In fondo, a terra, Martino Pirella nudo e rannicchiato."></div>
 </main>
+
 </div>
-
-<main class="vista" id="vista-progetto" hidden>
-  <h1 class="titolo" tabindex="-1">Il progetto</h1>
-  <section class="due">
-    <h2>Il disco</h2>
-    <div class="testo">
-      <p>Questo disco chiude una trilogia realizzata con l’intelligenza artificiale, a partire da cose mie: ricordi, scritti, pensieri. <a href="https://fotomaiscattate.martinopirella.com" target="_blank" rel="noopener"><em>Le foto mai scattate</em></a> raccontava il bambino e il ragazzo che sono stato. <a href="https://nuoveparole.martinopirella.com" target="_blank" rel="noopener"><em>Nuove parole</em></a>, nato dal mio blog, era il ritratto di un uomo di quarant’anni. <em>Welcome to Myself</em> è l’uomo che sono oggi, a 64 anni.</p>
-      <p>Le canzoni sono tredici soste. In ognuna mi fermo e mi guardo: la stanchezza, il tempo, mia madre, la paura, l’amore, la morte che manda messaggi. Solo la prima parla di fotografia. Le altre sono autoscatti fatti con la musica.</p>
-    </div>
-  </section>
-  <section class="due">
-    <h2>Le fotografie</h2>
-    <div class="testo">
-      <p class="forte">Le fotografie le ho fatte tutte io, e l’uomo che si vede sono io. Vengono da un lavoro sull’autoritratto cominciato nel 2008, molto prima di questo disco.</p>
-      <p>Ho cominciato con gli autoscatti quando la parola selfie non si usava ancora. L’autoscatto era una cosa diversa: ti mettevi davanti all’obiettivo e aspettavi che la macchina scattasse. Nessun controllo sull’inquadratura, sul momento, sul risultato.</p>
-      <p>Ho continuato così anche con il telefono, senza vedermi e spesso con gli occhi chiusi. Si sta di qua e di là dall’obiettivo nello stesso momento. Si è chi guarda e chi è guardato, senza controllo della propria immagine e, in fondo, di se stessi.</p>
-      <p>Le canzoni sono nate dopo, e per conto loro. Le foto le ho scelte rileggendo i testi: a ogni brano il suo ritratto. L’intelligenza artificiale ha lavorato con me ai testi, alla musica e alla voce. Le fotografie le ho scattate io.</p>
-    </div>
-  </section>
-  <section class="serie scuro">
-    <h2>Le serie, dal 2008</h2>
-    <ol>
-      <li><h3>Origine<span>2008</span></h3><div><p>Le prime foto, con una piccola macchina digitale Casio tenuta in mano. Premevo io il pulsante, con gli occhi chiusi. Forse per caso, forse per intuizione.</p><p class="dove">Nel disco: L’ultima ora</p></div><img loading="lazy" src="foto/medie/04-ultima-ora.jpg" width="1000" height="750" alt="Metà del volto di Martino Pirella, dalla bocca al collo, quasi bruciato dalla luce."></li>
-      <li><h3>With Eyes Closed<span>2018</span></h3><div><p>Dieci anni dopo, con il telefono girato come se a scattare fosse un’altra persona. Quando ci si vede da fuori a occhi chiusi ci si vede nudi, indifesi, brutti. A volte è imbarazzante.</p><p class="dove">Nel disco: Una spunta sola</p></div><img loading="lazy" src="foto/medie/11-una-spunta-sola.jpg" width="687" height="1000" alt="Il volto di Martino Pirella a occhi chiusi, la barba lunga."></li>
-      <li><h3>Welcome To Myself<span>2018</span></h3><div><p>Dal viso al corpo. Un cavalletto, un piccolo telecomando, sessioni rapide e istintive. È la serie che ha dato il nome al disco.</p><p class="dove">Nel disco: Soltanto due mani</p></div><img loading="lazy" src="foto/medie/08-soltanto-due-mani.jpg" width="668" height="1000" alt="Martino Pirella nudo e rannicchiato sopra una sedia, una mano aperta tesa in avanti."></li>
-      <li><h3>Evanescente</h3><div><p>Autoritratti scattati di sera, con il telefono, senza flash. Cercare se stessi dentro immagini rubate, senza pose accomodanti.</p><p class="dove">Nel disco: 10%</p></div><img loading="lazy" src="foto/medie/03-dieci-per-cento.jpg" width="702" height="702" alt="Un volto sfocato che emerge appena dal buio."></li>
-      <li><h3>Selfiedreams<span>2019</span></h3><div><p>Ho proiettato le vecchie foto di famiglia sull’armadio bianco di fronte al letto. A torso nudo mi ci sono immerso dentro, e ho cominciato a scattare. Il sottotitolo è “Dentro ai miei sogni, con chi non c’è più”.</p><p class="dove">Nel disco: Welcome to Myself, Dopo Bologna, Il minimo sforzo, La faccia giusta, Sera che sembra mattina</p></div><img loading="lazy" src="foto/medie/07-la-faccia-giusta.jpg" width="1000" height="998" alt="Martino Pirella adulto davanti alla proiezione di sé bambino con grandi occhiali tondi."></li>
-      <li><h3>Proiezioni</h3><div><p>Sovrapporre me stesso a me stesso, uno scatto dopo l’altro. Da qui viene anche l’immagine con quattro braccia che apre il sito e fa da copertina.</p><p class="dove">Nel disco: Media geometrica</p></div><img loading="lazy" src="foto/medie/05-media-geometrica.jpg" width="1000" height="1000" alt="Il busto nudo di Martino Pirella, con una risonanza magnetica al posto del volto."></li>
-      <li><h3>Lasciando casa<span>2022</span></h3><div><p>Il giorno prima di vendere la casa di mia madre, a Gorizia, dove sono cresciuto. La casa vuota e nuda, e io come lei. Un modo di salutare quei muri.</p><p class="dove">la foto che chiude il disco</p></div><img loading="lazy" src="foto/medie/14-chiusura.jpg" width="1000" height="667" alt="Una stanza vuota con il parquet lucido. In fondo, a terra, Martino Pirella nudo e rannicchiato."></li>
-    </ol>
-  </section>
-  <section class="due">
-    <h2>Le mostre</h2>
-    <div class="testo">
-      <p>I miei autoritratti sono stati esposti in mostre collettive e festival fotografici, in Italia e all’estero. Tra queste:</p>
-      <p><strong>Roma</strong><br>“Il Mostro”, mostre collettive, TAG Tevere Art Gallery</p>
-      <p><strong>Arles</strong><br>Les Rencontres de la Photographie</p>
-      <p>Una parte del lavoro è <a href="https://www.lensculture.com/projects/701970-welcome-to-myself" target="_blank" rel="noopener">su LensCulture</a>.</p>
-    </div>
-  </section>
-</main>
-
-<main class="vista" id="vista-crediti" hidden>
-  <h1 class="titolo" tabindex="-1">Crediti</h1>
-  <dl class="crediti-elenco">
-    <div class="due"><dt>Ideazione, direzione e produzione artistica</dt><dd>Martino Pirella</dd></div>
-    <div class="due"><dt>Fotografie</dt><dd>Martino Pirella<span>Autoritratti, dal 2008 a oggi</span></dd></div>
-    <div class="due"><dt>Testi</dt><dd>Martino Pirella con ChatGPT</dd></div>
-    <div class="due"><dt>Musiche e arrangiamenti</dt><dd>Generati con Suno<span>Sotto la direzione artistica di Martino Pirella</span></dd></div>
-    <div class="due"><dt>Voce</dt><dd>Riproduzione digitale della voce di Martino Pirella</dd></div>
-    <div class="due"><dt>Film “Sera che sembra mattina”</dt><dd>Martino Pirella con ChatGPT, Claude e Suno</dd></div>
-    <div class="due"><dt>Progetto grafico e sito</dt><dd>Martino Pirella con Claude</dd></div>
-  </dl>
-  <p class="firma">Roma, dicembre 2026. Testi, fotografie e progetto © 2026 Martino Pirella</p>
-</main>
 
 <footer class="scuro">
   <ul>
     <li><a href="https://fotomaiscattate.martinopirella.com" target="_blank" rel="noopener"><span>Le foto mai scattate</span><span>il bambino e il ragazzo</span></a></li>
     <li><a href="https://nuoveparole.martinopirella.com" target="_blank" rel="noopener"><span>Nuove parole</span><span>l'uomo di quarant'anni</span></a></li>
-    <li><a href="#inizio"><span>Welcome to Myself</span><span>l'uomo di oggi</span></a></li>
+    <li><a href="index.html"><span>Welcome to Myself</span><span>l'uomo di oggi</span></a></li>
   </ul>
-  <p class="crediti">Fotografie e film di Martino Pirella. Testi con ChatGPT, musica con Suno. <a href="#progetto">Il progetto</a>, <a href="#crediti">crediti completi</a>.</p>
+  <p class="crediti">Fotografie e film di Martino Pirella. Testi con ChatGPT, musica con Suno. <a href="progetto.html">Il progetto</a>, <a href="crediti.html">crediti completi</a>.</p>
 </footer>
 
 <div class="barra" id="barra" role="region" aria-label="Ascolto" hidden>
   <button type="button" id="prima" aria-label="Brano precedente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1h3v16H1zM17 1v16L5 9z"/></svg></button>
   <button type="button" id="play" aria-label="Riproduci"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M1 1l18 10L1 21z"/></svg></button>
   <button type="button" id="dopo" aria-label="Brano successivo"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M14 1h3v16h-3zM1 1l12 8L1 17z"/></svg></button>
-  <button type="button" class="cosa" id="cosa" title="Vai al brano"></button>
+  <a class="cosa" id="cosa" href="index.html" title="Vai al brano"></a>
   <input type="range" id="linea" min="0" max="1000" value="0" aria-label="Avanzamento del brano">
   <span class="tempo" id="tempo"></span>
 </div>
@@ -128,7 +91,7 @@
 <dialog id="film" tabindex="-1" aria-label="Film"><button type="button" class="filo" id="chiudi-film">Chiudi il film</button><div id="schermo" style="display:grid"></div></dialog>
 
 <script src="brani.js?v=11"></script>
-<script src="sito.js?v=14"></script>
+<script src="sito.js?v=20"></script>
 <script src="condividi.js?v=1"></script>
 </body>
 </html>

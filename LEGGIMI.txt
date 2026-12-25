@@ -20,22 +20,17 @@ USARE UN TUO INDIRIZZO (per esempio welcometomyself.martinopirella.com)
 Se scegli un altro indirizzo, cambialo anche in index.html, nella riga
 "og:image": serve per l'anteprima quando qualcuno condivide il link.
 
-AGGIUNGERE GLI MP3
-Mettili nella cartella "audio" con questi nomi. Il pulsante passa da solo
-da "In arrivo" ad "Ascolta".
-01-welcome-to-myself.mp3   (c'è già, preso dal tuo film)
-02-dopo-bologna.mp3
-03-dieci-per-cento.mp3
-04-ultima-ora.mp3
-05-media-geometrica.mp3
-06-il-minimo-sforzo.mp3
-07-la-faccia-giusta.mp3
-08-soltanto-due-mani.mp3
-09-capotavola.mp3
-10-un-posto-vuoto.mp3
-11-una-spunta-sola.mp3
-12-la-stessa-terra.mp3
-13-sera-che-sembra-mattina.mp3   (c'è già, preso dal tuo film)
+LE PAGINE
+index.html        l'apertura, la presentazione e l'elenco dei brani
+brani/            una pagina per ogni canzone
+progetto.html     il disco, le fotografie, le mostre
+crediti.html      i crediti
+foto/anteprime/   le immagini che si vedono quando si condivide un brano
 
-CAMBIARE PRESENTAZIONI, FILM, LINK A SUNO
-Tutto in brani.js: le istruzioni sono in cima al file.
+CAMBIARE UNA PRESENTAZIONE O IL TESTO DI UNA CANZONE
+Si scrive in brani.js, poi si rifanno le pagine della cartella "brani" con
+   node strumenti/genera.js
+(oppure si chiede a Claude di farlo).
+
+GLI MP3
+Stanno nella cartella "audio", con lo stesso nome della foto del brano.
