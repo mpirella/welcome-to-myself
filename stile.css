@@ -199,7 +199,7 @@ dialog iframe{width:100%;height:100%;border:0}
 main .brano{padding-top:48px}
 .parole-brano{padding:72px 0 112px!important;margin:0 var(--bordo);border-top:1px solid #c4c4c4}
 .scuro .parole-brano{border-color:#6b6b6b}
-.vicini{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;margin:0 var(--bordo);padding:40px 0 72px;border-top:1px solid #c4c4c4}
+.vicini{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;margin:0 var(--bordo);padding:40px 0 76px;border-top:1px solid #c4c4c4}
 .scuro .vicini{border-color:#6b6b6b}
 .vicini a{display:flex;align-items:center;gap:22px;text-decoration:none;min-height:96px}
 .vicini .dopo{flex-direction:row-reverse;text-align:right}
@@ -216,7 +216,35 @@ main.scuro+*{border:0}
   main .brano{padding-top:0}
   main .brano.chiaro{padding-top:20px}
   .parole-brano{padding:40px 0 64px!important}
-  .vicini{gap:20px;padding:28px 0 48px}
+  .vicini{gap:20px;padding:28px 0 36px}
   .vicini a{align-items:flex-start;flex-direction:column;gap:12px}
   .vicini .dopo{flex-direction:column;align-items:flex-end}
 }
+
+/* Fila di tutti i brani, con le foto che crescono al passaggio come nel Dock */
+.fila{margin:0 var(--bordo);padding:0 0 72px}
+.fila ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:20px 8px}
+.fila li{position:relative;min-width:0}
+.fila .voce{display:block;text-decoration:none;text-align:center;font-size:15px;line-height:1.2}
+.fila .mini{display:block;transform-origin:50% 100%}
+.fila img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.fila .n{display:block;padding-top:8px;font-variant-numeric:tabular-nums}
+.fila [aria-current] .n{font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.fila .nome{display:none;position:absolute;left:50%;bottom:calc(100% + 32px);transform:translateX(-50%);z-index:3;padding:5px 10px;white-space:nowrap;font-size:16px;font-weight:800;background:var(--scuro);color:var(--chiaro);pointer-events:none}
+.scuro .fila .nome{background:var(--chiaro);color:var(--scuro)}
+.fila li:nth-child(-n+2) .nome{left:0;transform:none}
+.fila li:nth-last-child(-n+2) .nome{left:auto;right:0;transform:none}
+.fila .voce:focus-visible .nome{display:block}
+.fila li:has(:focus-visible){z-index:2}
+@media(hover:hover){
+  .fila .mini{transition:transform .18s ease-out}
+  .fila li:hover{z-index:2}
+  .fila li:hover .nome{display:block}
+  .fila li:hover .mini,.fila .voce:focus-visible .mini{transform:scale(1.5)}
+  .fila li:has(+li:hover) .mini,.fila li:hover+li .mini{transform:scale(1.18)}
+}
+@media(max-width:820px){.fila{padding-bottom:52px}.fila ol{grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 6px}}
+@media(prefers-reduced-motion:reduce){.fila .mini{transition:none}}
+.chiaro .fila img{outline:1px solid #c4c4c4;outline-offset:-1px}
+.fila li:first-child .mini{transform-origin:0 100%}
+.fila li:last-child .mini{transform-origin:100% 100%}

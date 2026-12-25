@@ -12,6 +12,14 @@ const parte = (a, b) => indice.slice(indice.indexOf(a), indice.indexOf(b) + b.le
 const su = t => t.replace(/(href|src)="(?!https?:|#|\.\.)([^"]+)"/g, '$1="../$2"');
 const misura = (b, lato) => Math.round(b.larghezza * Math.min(1, lato / Math.max(b.larghezza, b.altezza)));
 
+/* Fila di piccole foto in fondo a ogni brano: quale altezza della foto mostrare, in percentuale */
+const TAGLIO = [98, 5, 27, 0, 32, 51, 36, 18, 53, 53, 44, 7, 30];
+const fila = qui => BRANI.map((b, i) => {
+  const foto = `<img loading="lazy" src="../foto/provino/${b.foto}.jpg" alt="" width="${Math.round(360 * b.larghezza / b.altezza)}" height="360" style="object-position:50% ${TAGLIO[i] || 0}%">`;
+  const dentro = `<span class="mini">${foto}</span><span class="n" aria-hidden="true">${b.numero}</span><span class="nome" aria-hidden="true">${e(b.titolo)}</span>`;
+  return i === qui ? `      <li><span class="voce" aria-current="page" role="img" aria-label="${b.numero} ${e(b.titolo)}, questo brano">${dentro}</span></li>` : `      <li><a class="voce" href="${b.foto}.html" aria-label="${b.numero} ${e(b.titolo)}">${dentro}</a></li>`;
+}).join("\n");
+
 const elenco = BRANI.map(b => {
   const r = b.larghezza / b.altezza;
   return `    <li style="--r:${r.toFixed(4)}"><a href="brani/${b.foto}.html"><img src="foto/provino/${b.foto}.jpg" alt="" width="${Math.round(360 * r)}" height="360"><span>${b.numero} ${e(b.titolo)}</span></a></li>`;
@@ -70,6 +78,11 @@ ${b.testo.trim().split(/\n\s*\n/).map(s => `      <p>${e(s)}</p>`).join("\n")}
   </section>
   <nav class="vicini" aria-label="Altri brani">
 ${vicini.map(([v, c, p]) => v ? `    <a class="${c}" href="${v.foto}.html"><img loading="lazy" src="../foto/provino/${v.foto}.jpg" alt="" width="${Math.round(360 * v.larghezza / v.altezza)}" height="360"><span><span>${p}</span><strong>${v.numero} ${e(v.titolo)}</strong></span></a>` : `    <a class="${c} solo" href="../index.html#brani"><span><span>${p}</span><strong>Tutti i brani</strong></span></a>`).join("\n")}
+  </nav>
+  <nav class="fila" aria-label="Tutti i brani">
+    <ol>
+${fila(i)}
+    </ol>
   </nav>
 </main>
 </div>
